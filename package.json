@@ -1,0 +1,74 @@
+{
+  "name": "marveo-nextjs-adapter",
+  "version": "0.1.0",
+  "description": "Lightweight adapter bridge connecting existing Next.js websites to MarveoOS.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Marveo-Commerce-OS/marveo-nextjs-adapter.git"
+  },
+  "homepage": "https://github.com/Marveo-Commerce-OS/marveo-nextjs-adapter#readme",
+  "bugs": {
+    "url": "https://github.com/Marveo-Commerce-OS/marveo-nextjs-adapter/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./server": {
+      "types": "./dist/server/index.d.ts",
+      "import": "./dist/server/index.js",
+      "default": "./dist/server/index.js"
+    },
+    "./client": {
+      "types": "./dist/client/index.d.ts",
+      "import": "./dist/client/index.js",
+      "default": "./dist/client/index.js"
+    },
+    "./types": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/types/index.js",
+      "default": "./dist/types/index.js"
+    },
+    "./utils": {
+      "types": "./dist/utils/index.d.ts",
+      "import": "./dist/utils/index.js",
+      "default": "./dist/utils/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "docs",
+    "examples",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "ci": "npm run typecheck && npm run build",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "keywords": [
+    "marveo",
+    "nextjs",
+    "adapter",
+    "content-manifest",
+    "revalidation"
+  ],
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}
